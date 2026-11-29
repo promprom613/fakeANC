@@ -3,16 +3,15 @@ set -euo pipefail
 REPO="promprom613/fakeANC"
 
 pkg install -y git gh
-gh auth login --hostname github.com --git-protocol https --web
 
+TMP_DIR="$(mktemp -d)"
 if gh repo view "$REPO" >/dev/null 2>&1; then
-  TMP_DIR="$(mktemp -d)"
   gh repo clone "$REPO" "$TMP_DIR/repo"
-  tar --exclude='./.git' -cf - . | tar -xf - -C "$TMP_DIR/repo"
+  cp -a . "$TMP_DIR/repo/"
   cd "$TMP_DIR/repo"
   git add -A
   if ! git diff --cached --quiet; then
-    git commit -m "Add FakeANC Android prototype"
+    git commit -m "Fix Kotlin Android build configuration"
     git push
   else
     echo "No changes to push."
@@ -25,5 +24,5 @@ else
 fi
 
 echo
-echo "Source uploaded. Open https://github.com/$REPO/actions"
-echo "When the workflow finishes, open its run and download the FakeANC-debug artifact."
+echo "Updated source uploaded. Open https://github.com/$REPO/actions"
+echo "Download artifact FakeANC-debug-v0.2 when the workflow succeeds."
