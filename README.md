@@ -1,21 +1,13 @@
-# FakeANC Lab — Android prototype
+# FakeANC Lab — v0.3
 
-Version 0.2 fixes the Kotlin compilation configuration that was missing in v0.1.
+This is a routing and microphone feasibility diagnostic, not an ANC implementation.
 
-**Important:** this is a microphone-input feasibility tester, not an ANC implementation.
-It checks whether Android can access a microphone and reports its live input level.
-It does not generate anti-noise, cancel environmental sound, or play microphone audio
-back into the headphones.
+Scope:
+- Requests the Galaxy phone's built-in microphone as the input.
+- Measures its live input level in dBFS.
+- Detects whether Android exposes a wired/USB headphone output.
+- Shows the active input route when Android reports it.
 
-Real ANC needs a reference microphone, an error microphone near the ear, a known
-speaker-to-ear acoustic path, and sufficiently low and predictable processing latency.
-A phone microphone alone is not an adequate error microphone at the eardrum. Simply
-inverting microphone audio can increase sound exposure rather than cancel noise.
+It deliberately does not monitor microphone audio through the headphones, generate anti-noise, or claim to cancel sound. A phone microphone is not an ear-level error microphone, and naive live monitoring or phase inversion can create unsafe feedback or louder sound.
 
-The included GitHub Actions workflow builds a debug APK whenever code is pushed to
-the `main` branch, or when manually started from the Actions tab.
-
-Artifact name: `FakeANC-debug-v0.2`
-
-Designed for Android 8.0+ and targets Android 15 (API 35), including the Galaxy A16 5G,
-subject to device and USB audio routing behavior.
+Build artifact: `FakeANC-debug-v0.3`
